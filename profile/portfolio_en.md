@@ -1,3 +1,10 @@
+---
+layout: portfolio
+title: "Portfolio"
+permalink: /profile/portfolio_en.html
+description: "Software, papers, awards and presentations by Ryo Kanbayashi (ryo_grid)."
+---
+
 back to [Profile](https://ryogrid.net/profile/index_en.html)
 
 - Table of Content

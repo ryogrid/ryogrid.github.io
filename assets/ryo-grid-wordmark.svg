@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 80" width="360" height="80" role="img" aria-label="ryo_grid">
+  
+  <g transform="translate(8 8)">
+    <rect x="0" y="0" width="64" height="64" rx="3" fill="#c8362a"></rect>
+    <rect x="5" y="5" width="54" height="54" rx="2" fill="none" stroke="#fbf8f1" stroke-width="1.5"></rect>
+    <g fill="#fbf8f1" font-family="&#39;IBM Plex Mono&#39;, monospace" font-weight="600" text-anchor="middle">
+      <text x="32" y="32" font-size="16" letter-spacing="1">ryo</text>
+      <text x="32" y="50" font-size="12" letter-spacing="2">_grid</text>
+    </g>
+  </g>
+  
+  <g transform="translate(92 0)" fill="#14171c">
+    <text x="0" y="36" font-family="&#39;Source Serif 4&#39;, Georgia, serif" font-size="32" font-weight="600" letter-spacing="-0.02em">Ryo Kanbayashi</text>
+    <text x="0" y="60" font-family="&#39;IBM Plex Mono&#39;, monospace" font-size="12" font-weight="500" letter-spacing="0.16em" fill="#555c6a">SOFTWARE · SYSTEMS · RESEARCH</text>
+  </g>
+</svg>

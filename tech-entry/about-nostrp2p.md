@@ -1,5 +1,10 @@
-# **NostrP2P: Pure P2P Distributed Microblogging System**
-
+---
+layout: article
+title: "NostrP2P — Pure P2P Distributed Microblogging System"
+permalink: /tech-entry/about-nostrp2p.html
+excerpt: "Building a microblogging network where any user can run a server, including machines behind NAT — Nostr protocol on the wire, gossip mesh underneath."
+date: 2024-06-01
+---
 
 Hello. This is ryo_grid.
 

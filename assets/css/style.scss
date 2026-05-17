@@ -1,0 +1,475 @@
+---
+# Front matter is required for Jekyll to process this as SCSS.
+---
+
+/* ============================================================
+   ryo_grid Portfolio Design System — Compiled stylesheet.
+   Tokens + base type + page chrome + markdown-body styling.
+   ============================================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300..900;1,8..60,300..900&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap");
+
+:root {
+  /* Paper */
+  --paper-0: #fbf8f1; --paper-1: #f4efe3; --paper-2: #e8e1cf; --paper-3: #d6ccb4;
+  /* Ink */
+  --ink-0: #14171c; --ink-1: #2a2f38; --ink-2: #555c6a; --ink-3: #8a8f9b; --ink-4: #b8bcc4;
+  /* Vermillion */
+  --vermillion-700: #8a2118; --vermillion-600: #b22a1f;
+  --vermillion-500: #c8362a; --vermillion-400: #dc5b50;
+  --vermillion-200: #f1c5bf; --vermillion-50:  #fbe9e6;
+  /* Semantic */
+  --fg: var(--ink-0); --fg-muted: var(--ink-2); --fg-faint: var(--ink-3);
+  --bg: var(--paper-0); --bg-elevated: var(--paper-1);
+  --rule: var(--paper-3); --accent: var(--vermillion-500); --link: var(--vermillion-600);
+  /* Type */
+  --font-serif: "Source Serif 4", Charter, "Iowan Old Style", Georgia, serif;
+  --font-sans:  "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono:  "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--font-sans); font-size: 16px; line-height: 1.55;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+img { max-width: 100%; height: auto; display: block; }
+
+/* ============================================================
+   Base elements
+   ============================================================ */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif); font-weight: 500;
+  color: var(--ink-0); letter-spacing: -0.02em; line-height: 1.15;
+  text-wrap: balance; margin: 0 0 16px;
+}
+h1 { font-size: 48px; font-weight: 600; }
+h2 { font-size: 36px; }
+h3 { font-size: 28px; font-weight: 600; }
+h4 { font-size: 22px; font-weight: 600; }
+
+p { margin: 0 0 16px; text-wrap: pretty; }
+
+a { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-color: color-mix(in oklab, var(--link) 35%, transparent);
+    transition: color 120ms var(--ease-out), text-decoration-color 120ms var(--ease-out); }
+a:hover { color: var(--vermillion-700); text-decoration-color: var(--vermillion-700); }
+
+code, kbd, samp {
+  font-family: var(--font-mono); font-size: 0.9em;
+  background: var(--paper-1); padding: 1px 6px; border-radius: 4px;
+}
+pre {
+  font-family: var(--font-mono); font-size: 13.5px; line-height: 1.5;
+  background: var(--paper-1); border: 1px solid var(--rule); border-radius: 8px;
+  padding: 16px 20px; overflow-x: auto;
+}
+pre code { background: transparent; padding: 0; }
+
+blockquote {
+  margin: 24px 0; padding-left: 20px; border-left: 3px solid var(--accent);
+  font-family: var(--font-serif); font-style: italic;
+  font-size: 18px; color: var(--ink-1);
+}
+hr { border: 0; border-top: 1px solid var(--rule); margin: 40px 0; }
+
+/* ============================================================
+   Site chrome — header
+   ============================================================ */
+.site-header {
+  display: flex; align-items: center; gap: 32px;
+  padding: 16px 32px;
+  border-bottom: 1px solid var(--rule);
+  position: sticky; top: 0; z-index: 10;
+  backdrop-filter: blur(8px);
+  background-color: rgba(251, 248, 241, 0.85);
+}
+.site-header__brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.site-header__brand-text {
+  font-family: var(--font-mono); font-weight: 600; font-size: 14px;
+  color: var(--ink-0); letter-spacing: 0.04em;
+}
+.site-header__nav { display: flex; gap: 24px; margin-left: 24px; flex: 1; }
+.site-header__nav-link {
+  font-family: var(--font-sans); font-size: 14px; color: var(--ink-2);
+  text-decoration: none; padding: 4px 0;
+  border-bottom: 1px solid transparent;
+  transition: color 120ms, border-color 120ms;
+}
+.site-header__nav-link:hover { color: var(--ink-0); }
+.site-header__nav-link.is-active { color: var(--ink-0); border-bottom-color: var(--vermillion-500); }
+.site-header__external { display: flex; gap: 16px; }
+.site-header__external a {
+  font-family: var(--font-mono); font-size: 12px; color: var(--ink-2);
+  text-decoration: none; letter-spacing: 0.04em;
+}
+.site-header__external a:hover { color: var(--ink-0); }
+
+/* ============================================================
+   Hero — landing & portfolio
+   ============================================================ */
+.hero {
+  position: relative; padding: 80px 32px 64px;
+  border-bottom: 1px solid var(--ink-0); overflow: hidden;
+}
+.hero__grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(20, 23, 28, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 23, 28, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse at 30% 40%, #000 30%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse at 30% 40%, #000 30%, transparent 80%);
+  pointer-events: none;
+}
+.hero__inner {
+  position: relative; max-width: 1080px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center;
+}
+.hero__col { max-width: 640px; }
+.hero__eyebrow {
+  font-family: var(--font-mono); font-size: 12px; font-weight: 500;
+  color: var(--ink-2); letter-spacing: 0.16em; margin-bottom: 20px;
+}
+.hero__name {
+  font-family: var(--font-serif); font-size: 72px; font-weight: 600;
+  line-height: 1.02; letter-spacing: -0.03em;
+  margin: 0 0 12px; color: var(--ink-0);
+}
+.hero__role {
+  font-family: var(--font-mono); font-size: 14px; font-weight: 500;
+  color: var(--vermillion-600); letter-spacing: 0.04em; margin: 0 0 24px;
+}
+.hero__blurb {
+  font-family: var(--font-serif); font-size: 19px; line-height: 1.65;
+  color: var(--ink-1); margin: 0 0 28px;
+}
+.hero__links { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; }
+.hero__links a {
+  font-family: var(--font-mono); font-size: 13px; color: var(--ink-0);
+  text-decoration: none; padding: 6px 0;
+  border-bottom: 1px solid var(--ink-4);
+}
+.hero__links a:hover { border-bottom-color: var(--vermillion-500); color: var(--ink-0); }
+.hero__arrow { color: var(--vermillion-500); }
+.hero__sep { color: var(--ink-3); }
+.hero__email { font-family: var(--font-mono); font-size: 12px; color: var(--ink-2); }
+.hero__seal { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.hero__seal img {
+  transform: rotate(-4deg);
+  filter: drop-shadow(0 6px 12px rgba(138, 33, 24, 0.18));
+}
+.hero__seal-caption {
+  font-family: var(--font-mono); font-size: 10px; color: var(--ink-3);
+  letter-spacing: 0.16em; text-transform: uppercase;
+}
+
+/* ============================================================
+   Portfolio main layout — content + sticky TOC
+   ============================================================ */
+.portfolio-main { background: var(--paper-0); }
+.portfolio-layout {
+  max-width: 1180px; margin: 0 auto;
+  padding: 64px 32px 0;
+  display: grid; grid-template-columns: 1fr 260px;
+  gap: 48px; align-items: start;
+}
+
+/* Hide the source-document's "back to Profile" link & TOC placeholder
+   (kramdown's {:toc} list — we render our own sticky TOC instead). */
+.portfolio-layout .markdown-body > p:first-child,
+.portfolio-layout .markdown-body > ul#markdown-toc { display: none; }
+
+/* ----- TOC (right rail) ----- */
+.toc {
+  position: sticky; top: 88px;
+  padding: 16px 18px;
+  border: 1px solid var(--rule); border-radius: 8px;
+  background: rgba(251, 248, 241, 0.75); backdrop-filter: blur(8px);
+  grid-column: 2; grid-row: 1;
+}
+.toc__label {
+  font-family: var(--font-mono); font-size: 10px; font-weight: 500;
+  color: var(--ink-3); letter-spacing: 0.16em;
+  margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--rule);
+}
+.toc__list { list-style: none; padding: 0; margin: 0; }
+.toc__item { margin-bottom: 2px; }
+.toc__link {
+  display: grid; grid-template-columns: 28px 1fr; gap: 6px; align-items: baseline;
+  padding: 6px 8px; margin: 0 -8px; border-radius: 4px;
+  text-decoration: none; color: var(--ink-2);
+  transition: color 120ms, background 120ms;
+}
+.toc__link:hover { color: var(--ink-0); background: var(--paper-1); }
+.toc__link.is-active { color: var(--ink-0); background: var(--vermillion-50); }
+.toc__num {
+  font-family: var(--font-mono); font-size: 10px; font-weight: 500;
+  color: var(--vermillion-600); letter-spacing: 0.04em;
+}
+.toc__title { font-family: var(--font-sans); font-size: 13px; line-height: 1.3; }
+.toc__foot { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--rule); }
+.toc__foot a {
+  font-family: var(--font-mono); font-size: 11px; color: var(--ink-2);
+  text-decoration: none;
+}
+
+/* ============================================================
+   Markdown body — the kramdown output of portfolio_en.md
+   This is where the CSS does most of its work.
+   ============================================================ */
+.markdown-body {
+  grid-column: 1; grid-row: 1; min-width: 0;
+  font-family: var(--font-sans); font-size: 16px;
+  color: var(--ink-1); line-height: 1.55;
+}
+
+/* Page title (H1 "Portfolio" in portfolio_en.md) is hidden — the
+   hero already shows it. */
+.page-portfolio .markdown-body > h1:first-of-type { display: none; }
+
+/* ----- Section headings (H3 — Awards, Patents, Papers, Software, etc.) ----- */
+.markdown-body h3 {
+  counter-increment: section;
+  position: relative;
+  margin: 72px 0 28px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ink-0);
+  font-size: 32px; font-weight: 500; font-family: var(--font-serif);
+  display: flex; align-items: baseline; gap: 16px;
+}
+.markdown-body h3::before {
+  content: "§ " counter(section, decimal-leading-zero);
+  font-family: var(--font-mono); font-size: 13px; font-weight: 500;
+  color: var(--vermillion-600); letter-spacing: 0.04em;
+  flex-shrink: 0; align-self: baseline;
+}
+.markdown-body h3:first-of-type { margin-top: 0; }
+
+/* ----- Project/award entries (H4) ----- */
+.markdown-body h4 {
+  display: block;
+  margin: 36px 0 10px;
+  font-family: var(--font-serif); font-size: 22px; font-weight: 600;
+  line-height: 1.3; letter-spacing: -0.01em;
+  color: var(--ink-0);
+}
+.markdown-body h4 a {
+  color: var(--ink-0); text-decoration: none;
+  border-bottom: 1px solid var(--ink-4);
+  padding-bottom: 1px; transition: border-color 120ms, color 120ms;
+}
+.markdown-body h4 a:hover { color: var(--vermillion-700); border-bottom-color: var(--vermillion-500); }
+
+/* Description paragraphs — the body following an h4. The first paragraph
+   sits tight under the title; subsequent paragraphs space out for reading. */
+.markdown-body h4 + p {
+  font-family: var(--font-serif); font-size: 16px; line-height: 1.6;
+  color: var(--ink-1); margin: 0 0 12px;
+}
+.markdown-body h4 + p + p,
+.markdown-body p {
+  font-family: var(--font-sans); font-size: 15px; line-height: 1.65; color: var(--ink-1);
+  margin-bottom: 12px;
+}
+
+/* The trailing link list under each project (GitHub / Demo / NPM, etc.)
+   The kramdown convention is: a UL with link items just after the description.
+   We render it as a horizontal row of monospaced pills. */
+.markdown-body h4 ~ ul {
+  list-style: none; padding: 0; margin: 6px 0 28px;
+  display: flex; flex-wrap: wrap; gap: 6px;
+  border-top: 1px dotted var(--rule); padding-top: 12px;
+}
+.markdown-body h4 ~ ul li { margin: 0; }
+.markdown-body h4 ~ ul li a {
+  display: inline-block;
+  font-family: var(--font-mono); font-size: 12px; font-weight: 500;
+  letter-spacing: 0.02em;
+  padding: 4px 10px;
+  background: var(--paper-1); color: var(--vermillion-700);
+  border: 1px solid var(--rule); border-radius: 999px;
+  text-decoration: none; transition: all 120ms var(--ease-out);
+}
+.markdown-body h4 ~ ul li a:hover {
+  background: var(--vermillion-50); border-color: var(--vermillion-200);
+  color: var(--vermillion-700);
+}
+
+/* Lists that aren't right after an h4 fall back to normal markdown bullets */
+.markdown-body ul, .markdown-body ol { padding-left: 1.4em; margin: 0 0 16px; }
+.markdown-body li { margin-bottom: 6px; }
+
+/* Bold author name highlight (the markdown uses **Ryo Kanbayashi** to mark
+   his own authorship in long author lists). Slight vermillion tint. */
+.markdown-body strong { color: var(--ink-0); font-weight: 600; }
+.markdown-body p > strong:first-child { color: var(--vermillion-700); }
+
+/* ============================================================
+   Article layout — for tech-entry/*.md long-form posts
+   ============================================================ */
+.article-head {
+  padding: 64px 32px 32px;
+  border-bottom: 1px solid var(--ink-0);
+  background:
+    linear-gradient(to right, rgba(20, 23, 28, 0.04) 1px, transparent 1px) 0 0 / 24px 24px,
+    var(--paper-0);
+}
+.article-head__inner { max-width: 760px; margin: 0 auto; }
+.article-head__eyebrow {
+  font-family: var(--font-mono); font-size: 12px; font-weight: 500;
+  color: var(--vermillion-600); letter-spacing: 0.16em; margin-bottom: 16px;
+}
+.article-head__title {
+  font-family: var(--font-serif); font-size: 56px; font-weight: 600;
+  letter-spacing: -0.025em; line-height: 1.05; margin: 0 0 16px;
+  color: var(--ink-0); text-wrap: balance;
+}
+.article-head__excerpt {
+  font-family: var(--font-serif); font-size: 20px; line-height: 1.55;
+  color: var(--ink-1); margin: 0;
+}
+
+.article-main { padding: 56px 32px 96px; }
+.article-body {
+  max-width: 720px; margin: 0 auto;
+  font-size: 17px; line-height: 1.7;
+  color: var(--ink-1);
+}
+.article-body h2 { margin-top: 56px; font-size: 30px; }
+.article-body h3 {
+  margin-top: 40px; padding-bottom: 0; border-bottom: 0;
+  font-size: 22px; display: block;
+}
+.article-body h3::before { content: none; }
+.article-body p { font-size: 17px; }
+.article-body img {
+  margin: 24px auto; border: 1px solid var(--rule);
+  border-radius: 8px; padding: 4px; background: var(--paper-1);
+}
+.article-body ul#markdown-toc {
+  font-size: 14px; padding: 16px 20px 16px 36px;
+  background: var(--paper-1); border-radius: 8px;
+  border: 1px solid var(--rule); margin: 24px 0 40px;
+}
+
+.article-nav {
+  max-width: 720px; margin: 64px auto 0;
+  padding-top: 24px; border-top: 1px solid var(--rule);
+  display: flex; justify-content: space-between;
+  font-family: var(--font-mono); font-size: 13px;
+}
+.article-nav a { color: var(--ink-1); text-decoration: none; }
+.article-nav a:hover { color: var(--vermillion-600); }
+
+/* ============================================================
+   Landing page
+   ============================================================ */
+.landing { padding: 80px 32px; }
+.landing__inner {
+  max-width: 760px; margin: 0 auto;
+  display: grid; gap: 32px;
+}
+.landing__name {
+  font-family: var(--font-serif); font-size: 72px; font-weight: 600;
+  line-height: 1.05; letter-spacing: -0.03em; margin: 0;
+}
+.landing__handle {
+  font-family: var(--font-mono); font-size: 14px;
+  color: var(--vermillion-600); letter-spacing: 0.04em;
+}
+.landing__blurb {
+  font-family: var(--font-serif); font-size: 21px; line-height: 1.6;
+  color: var(--ink-1); margin: 0;
+}
+.landing__quick {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+  margin-top: 16px;
+}
+.landing__card {
+  padding: 20px 22px; border: 1px solid var(--rule);
+  border-radius: 8px; background: var(--paper-0);
+  text-decoration: none; color: inherit;
+  transition: background 120ms, border-color 120ms;
+}
+.landing__card:hover { background: var(--paper-1); border-color: var(--ink-4); }
+.landing__card-eyebrow {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+  color: var(--vermillion-600); letter-spacing: 0.12em;
+  text-transform: uppercase; margin-bottom: 8px;
+}
+.landing__card-title {
+  font-family: var(--font-serif); font-size: 22px; font-weight: 600;
+  margin: 0 0 6px; color: var(--ink-0);
+}
+.landing__card-desc { font-size: 14px; color: var(--ink-2); margin: 0; }
+
+.landing__badges {
+  display: flex; gap: 8px; flex-wrap: wrap; padding-top: 8px;
+  border-top: 1px dotted var(--rule);
+}
+.landing__badges img { height: 20px; }
+
+/* ============================================================
+   Footer
+   ============================================================ */
+.site-footer {
+  margin-top: 96px;
+  padding: 48px 32px 28px;
+  border-top: 1px solid var(--ink-0);
+  background: var(--paper-1);
+}
+.site-footer__row {
+  max-width: 1080px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 48px;
+  margin-bottom: 32px;
+}
+.site-footer__eyebrow {
+  font-family: var(--font-mono); font-size: 10px; font-weight: 500;
+  color: var(--ink-3); letter-spacing: 0.16em; margin-bottom: 10px;
+}
+.site-footer__email {
+  font-family: var(--font-mono); font-size: 13px; color: var(--ink-0);
+  text-decoration: none; border-bottom: 1px solid var(--vermillion-500);
+  padding-bottom: 2px;
+}
+.site-footer__colophon p {
+  font-family: var(--font-serif); font-style: italic;
+  font-size: 14px; color: var(--ink-1); margin: 0; line-height: 1.6;
+  max-width: 460px;
+}
+.site-footer__bottom {
+  max-width: 1080px; margin: 0 auto;
+  display: flex; align-items: center; gap: 16px;
+  padding-top: 16px; border-top: 1px solid var(--rule);
+  font-family: var(--font-mono); font-size: 11px; color: var(--ink-2);
+}
+.site-footer__spacer { flex: 1; }
+.site-footer__build { color: var(--ink-3); }
+
+/* ============================================================
+   Responsive — collapse to single column on narrower viewports
+   ============================================================ */
+@media (max-width: 880px) {
+  .portfolio-layout { grid-template-columns: 1fr; }
+  .toc { display: none; }
+  .hero__inner { grid-template-columns: 1fr; }
+  .hero__seal { display: none; }
+  .hero__name { font-size: 56px; }
+  .site-footer__row { grid-template-columns: 1fr; gap: 24px; }
+}
+@media (max-width: 640px) {
+  .hero { padding: 56px 20px 40px; }
+  .hero__name { font-size: 44px; }
+  .portfolio-layout { padding: 40px 20px 0; }
+  .article-head { padding: 40px 20px 24px; }
+  .article-head__title { font-size: 36px; }
+  .article-main { padding: 32px 20px 64px; }
+  .site-header { padding: 12px 20px; gap: 16px; }
+  .site-header__external { display: none; }
+}
