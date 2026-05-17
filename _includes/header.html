@@ -1,0 +1,28 @@
+{%- comment -%}
+  Top bar — wordmark, internal nav, external profile links.
+  Pass {% include header.html active="portfolio" %} to highlight a section.
+{%- endcomment -%}
+<header class="site-header">
+  <a href="{{ '/' | relative_url }}" class="site-header__brand">
+    <img src="{{ '/assets/ryo-grid-seal.svg' | relative_url }}" width="28" height="28" alt="">
+    <span class="site-header__brand-text">ryo_grid</span>
+  </a>
+  <nav class="site-header__nav">
+    <a href="{{ '/profile/portfolio_en.html' | relative_url }}"
+       class="site-header__nav-link{% if include.active == 'portfolio' %} is-active{% endif %}">
+      Portfolio
+    </a>
+    <a href="{{ '/tech-entry/about-nostrp2p.html' | relative_url }}"
+       class="site-header__nav-link{% if include.active == 'writing' %} is-active{% endif %}">
+      Writing
+    </a>
+    <a href="https://ryogrid.net/profile/index_en.html"
+       class="site-header__nav-link">
+      Site ↗
+    </a>
+  </nav>
+  <div class="site-header__external">
+    <a href="https://github.com/ryogrid">github ↗</a>
+    <a href="http://qiita.com/ryo_grid">qiita ↗</a>
+  </div>
+</header>

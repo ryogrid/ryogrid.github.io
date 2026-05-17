@@ -1,4 +1,44 @@
-theme: jekyll-theme-cayman
-title: ryo_grid's tech articles
+# Jekyll site config — replaces the old jekyll-theme-cayman setup
+title: "Ryo Kanbayashi"
+description: "Software engineer & researcher — distributed systems, databases, P2P networks, ML."
+author: "Ryo Kanbayashi"
+url: "https://ryogrid.github.io"
+
+# No theme — we ship our own layouts in _layouts/
+# (remove the old `theme: jekyll-theme-cayman` line)
+
 google_analytics: G-FHMYLJGF1H
 
+markdown: kramdown
+kramdown:
+  input: GFM
+  toc_levels: 3..4
+  syntax_highlighter: rouge
+
+# GitHub Pages plugins we still want
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-redirect-from
+
+# Default front matter so existing markdown files pick up the right layout
+defaults:
+  - scope:
+      path: ""
+      type: "pages"
+    values:
+      layout: "default"
+  - scope:
+      path: "profile/portfolio_en.md"
+    values:
+      layout: "portfolio"
+      title: "Portfolio"
+  - scope:
+      path: "tech-entry"
+    values:
+      layout: "article"
+
+exclude:
+  - README.md
+  - Screenshot_20230208-082924.png
+  - .github/

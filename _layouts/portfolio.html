@@ -1,0 +1,97 @@
+<!--
+  Portfolio layout — wraps a content-heavy markdown file
+  (e.g. profile/portfolio_en.md) with our hero, sticky TOC,
+  and design-system styling for the project list.
+-->
+{% include head.html %}
+<body class="page-portfolio" data-screen-label="{{ page.title | default: 'Portfolio' }}">
+  {% include header.html active="portfolio" %}
+
+  <section class="hero" id="top">
+    <div class="hero__grid" aria-hidden="true"></div>
+    <div class="hero__inner">
+      <div class="hero__col">
+        <div class="hero__eyebrow">RYO_GRID · PORTFOLIO · {{ site.time | date: '%Y' }}</div>
+        <h1 class="hero__name">Ryo Kanbayashi</h1>
+        <p class="hero__role">Software Engineer · Researcher</p>
+        <p class="hero__blurb">
+          I build systems software — distributed KVS, relational databases,
+          P2P overlay networks, and occasionally an ML experiment.
+          Past life: HPC research at the K-computer group, Fujitsu.
+          Currently at Oly Research Institute.
+        </p>
+        <div class="hero__links">
+          <a href="https://github.com/ryogrid">github <span class="hero__arrow">↗</span></a>
+          <a href="http://qiita.com/ryo_grid">qiita <span class="hero__arrow">↗</span></a>
+          <a href="https://ryogrid.net/profile/index.html">site <span class="hero__arrow">↗</span></a>
+          <span class="hero__sep">·</span>
+          <span class="hero__email">ryo.contact(at)gmail.com</span>
+        </div>
+      </div>
+      <div class="hero__seal">
+        <img src="{{ '/assets/ryo-grid-seal.svg' | relative_url }}" width="120" height="120" alt="ryo_grid seal">
+        <div class="hero__seal-caption">朱 印 · vermillion mark</div>
+      </div>
+    </div>
+  </section>
+
+  <main id="content" class="portfolio-main">
+    <div class="portfolio-layout">
+
+      <!-- Sticky right rail. Populated by JS from h3 headings. -->
+      <aside class="toc" aria-label="Table of contents">
+        <div class="toc__label">CONTENTS</div>
+        <ol class="toc__list" id="toc-list"></ol>
+        <div class="toc__foot">
+          <a href="#top">↑ back to top</a>
+        </div>
+      </aside>
+
+      <!-- Markdown content rendered by kramdown.
+           CSS in style.scss handles the visual treatment. -->
+      <article class="markdown-body" id="md">
+        {{ content }}
+      </article>
+
+    </div>
+  </main>
+
+  {% include footer.html %}
+
+  <script>
+    // Build the TOC from h3 headings inside .markdown-body.
+    // (We skip h2 because kramdown emits the file's H1 as the page title.)
+    (function () {
+      var md = document.getElementById("md");
+      var list = document.getElementById("toc-list");
+      if (!md || !list) return;
+      var hs = md.querySelectorAll("h3");
+      hs.forEach(function (h, i) {
+        if (!h.id) h.id = "sec-" + i;
+        var n = String(i + 1).padStart(2, "0");
+        var li = document.createElement("li");
+        li.className = "toc__item";
+        li.innerHTML =
+          '<a class="toc__link" href="#' + h.id + '">' +
+            '<span class="toc__num">' + n + '</span>' +
+            '<span class="toc__title">' + h.textContent.trim() + '</span>' +
+          '</a>';
+        list.appendChild(li);
+      });
+
+      // Highlight active section on scroll.
+      var links = list.querySelectorAll(".toc__link");
+      function onScroll() {
+        var y = window.scrollY + 200;
+        var active = hs[0];
+        hs.forEach(function (h) { if (h.offsetTop <= y) active = h; });
+        links.forEach(function (l) {
+          l.classList.toggle("is-active", l.getAttribute("href") === "#" + active.id);
+        });
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+    })();
+  </script>
+</body>
+</html>

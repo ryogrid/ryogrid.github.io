@@ -1,0 +1,30 @@
+<footer class="site-footer">
+  <div class="site-footer__row">
+    <div>
+      <div class="site-footer__eyebrow">CONTACT</div>
+      <a href="mailto:ryo.contact@gmail.com" class="site-footer__email">
+        ryo.contact (at) gmail.com
+      </a>
+    </div>
+    <div class="site-footer__colophon">
+      <div class="site-footer__eyebrow">COLOPHON</div>
+      <p>
+        Set in Source Serif 4, IBM Plex Sans, and IBM Plex Mono.
+        Built with the ryo_grid portfolio design system.
+      </p>
+    </div>
+    <div>
+      <div class="site-footer__eyebrow">SOURCE</div>
+      <a href="https://github.com/ryogrid/ryogrid.github.io" class="site-footer__email">
+        github.com/ryogrid ↗
+      </a>
+    </div>
+  </div>
+  <div class="site-footer__bottom">
+    <span>© {{ site.time | date: '%Y' }} Ryo Kanbayashi</span>
+    <span class="site-footer__spacer"></span>
+    <span class="site-footer__build">
+      v.{{ site.time | date: '%Y.%m' }} · last built {{ site.time | date: '%Y-%m-%d' }}
+    </span>
+  </div>
+</footer>

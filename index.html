@@ -1,74 +1,79 @@
+---
+layout: default
+title: "Ryo Kanbayashi"
+---
 
-<!DOCTYPE html>
-<html lang="en-US">
-  <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-
-<!-- Begin Jekyll SEO tag v2.8.0 -->
-<title>ryogrid.github.io</title>
-<meta name="generator" content="Jekyll v3.9.3" />
-<meta property="og:title" content="ryogrid.github.io" />
-<meta property="og:locale" content="en_US" />
-<link rel="canonical" href="https://redsky.social/INDEX.html" />
-<meta property="og:url" content="https://redsky.social/INDEX.html" />
-<meta property="og:site_name" content="ryogrid.github.io" />
-<meta property="og:type" content="website" />
-<meta name="twitter:card" content="summary" />
-<meta property="twitter:title" content="ryogrid.github.io" />
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","headline":"ryogrid.github.io","url":"https://redsky.social/INDEX.html"}</script>
-<!-- End Jekyll SEO tag -->
-
-    <link rel="stylesheet" href="/assets/css/style.css?v=673c2292786d334bd9c1aac0c2f51e60b4cec016">
-    <!-- start custom head snippets, customize with your own _includes/head-custom.html file -->
-
-<!-- Setup Google Analytics -->
-
-
-
-<!-- You can set your favicon here -->
-<!-- link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" -->
-
-<!-- end custom head snippets -->
-
-  </head>
-  <body>
-    <div class="container-lg px-3 my-5 markdown-body">
-      
-      <h1><a href="https://redsky.social/">ryogrid.github.io</a></h1>
-      
-
-      <p>I’m ryo_grid aka Ryo Kanbayashi.  <br />
-Please see below!</p>
-
-<p>https://ryogrid.net/profile/index.html  <br />
-https://ryogrid.net/profile/publication_ja.html</p>
-
-<p><a href="http://qiita.com/ryo_grid"><img src="https://qiita-badge.apiapi.app/s/ryo_grid/posts.svg" alt="My Qiita posts" /></a>
-<a href="http://qiita.com/ryo_grid"><img src="https://qiita-badge.apiapi.app/s/ryo_grid/contributions.svg" alt="My Qiita contributions" /></a>
-<a href="http://qiita.com/ryo_grid"><img src="https://qiita-badge.apiapi.app/s/ryo_grid/followers.svg" alt="My Qiita followers" /></a></p>
-
-<!--
-**ryogrid/ryogrid** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
-
-Here are some ideas to get you started:
-
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
-
-
-      
+<section class="hero" id="top">
+  <div class="hero__grid" aria-hidden="true"></div>
+  <div class="hero__inner">
+    <div class="hero__col">
+      <div class="hero__eyebrow">RYO_GRID · {{ site.time | date: '%Y' }}</div>
+      <h1 class="hero__name">Ryo Kanbayashi</h1>
+      <p class="hero__role">Software Engineer · Researcher</p>
+      <p class="hero__blurb">
+        I'm <strong>ryo_grid</strong> aka Ryo Kanbayashi. I build systems software —
+        distributed KVS, relational databases, P2P overlay networks, and
+        occasionally an ML experiment. The pages below are the canonical
+        index of what I've shipped, written, and published.
+      </p>
+      <div class="hero__links">
+        <a href="{{ '/profile/portfolio_en.html' | relative_url }}">portfolio <span class="hero__arrow">↗</span></a>
+        <a href="https://github.com/ryogrid">github <span class="hero__arrow">↗</span></a>
+        <a href="http://qiita.com/ryo_grid">qiita <span class="hero__arrow">↗</span></a>
+        <a href="https://ryogrid.net/profile/index.html">site <span class="hero__arrow">↗</span></a>
+        <span class="hero__sep">·</span>
+        <span class="hero__email">ryo.contact(at)gmail.com</span>
+      </div>
     </div>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js" integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous"></script>
-    <script>anchors.add();</script>
-  </body>
-</html>
+    <div class="hero__seal">
+      <img src="{{ '/assets/ryo-grid-seal.svg' | relative_url }}" width="120" height="120" alt="ryo_grid seal">
+      <div class="hero__seal-caption">朱 印 · vermillion mark</div>
+    </div>
+  </div>
+</section>
+
+<section class="landing">
+  <div class="landing__inner">
+
+    <div class="landing__quick">
+      <a class="landing__card" href="{{ '/profile/portfolio_en.html' | relative_url }}">
+        <div class="landing__card-eyebrow">§ 01 · 52 ENTRIES</div>
+        <h3 class="landing__card-title">Portfolio (English)</h3>
+        <p class="landing__card-desc">
+          Full catalogue of software, papers, awards, and presentations
+          — from 2003 through today.
+        </p>
+      </a>
+      <a class="landing__card" href="https://ryogrid.net/profile/publication_ja.html">
+        <div class="landing__card-eyebrow">§ 02 · 日本語</div>
+        <h3 class="landing__card-title">Publications (日本語)</h3>
+        <p class="landing__card-desc">
+          論文・発表資料一覧。査読有り会議、ジャーナル、研究会発表など。
+        </p>
+      </a>
+      <a class="landing__card" href="{{ '/tech-entry/about-nostrp2p.html' | relative_url }}">
+        <div class="landing__card-eyebrow">§ 03 · WRITING</div>
+        <h3 class="landing__card-title">Tech entry — NostrP2P</h3>
+        <p class="landing__card-desc">
+          Long-form on building a pure P2P microblogging system that
+          works for nodes inside NAT.
+        </p>
+      </a>
+      <a class="landing__card" href="https://github.com/ryogrid">
+        <div class="landing__card-eyebrow">§ 04 · CODE</div>
+        <h3 class="landing__card-title">GitHub ↗</h3>
+        <p class="landing__card-desc">
+          Active repositories. Anything tagged "Present" in the
+          portfolio is still being worked on.
+        </p>
+      </a>
+    </div>
+
+    <div class="landing__badges" aria-label="Qiita stats">
+      <a href="http://qiita.com/ryo_grid"><img src="https://qiita-badge.apiapi.app/s/ryo_grid/posts.svg" alt="My Qiita posts"></a>
+      <a href="http://qiita.com/ryo_grid"><img src="https://qiita-badge.apiapi.app/s/ryo_grid/contributions.svg" alt="My Qiita contributions"></a>
+      <a href="http://qiita.com/ryo_grid"><img src="https://qiita-badge.apiapi.app/s/ryo_grid/followers.svg" alt="My Qiita followers"></a>
+    </div>
+
+  </div>
+</section>

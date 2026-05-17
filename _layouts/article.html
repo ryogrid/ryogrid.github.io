@@ -1,0 +1,37 @@
+<!--
+  Article layout — long-form tech write-ups (tech-entry/*.md).
+  Single narrow reading column, no TOC sidebar (kramdown can
+  still inject one inline with {:toc}).
+-->
+{% include head.html %}
+<body class="page-article" data-screen-label="{{ page.title | default: 'Article' }}">
+  {% include header.html active="writing" %}
+
+  <header class="article-head">
+    <div class="article-head__inner">
+      <div class="article-head__eyebrow">
+        TECH ENTRY · {{ page.date | default: site.time | date: '%Y · %m · %d' }}
+      </div>
+      <h1 class="article-head__title">
+        {{ page.title | default: page.path | replace: '.md', '' | split: '/' | last | replace: '-', ' ' }}
+      </h1>
+      {% if page.excerpt %}
+        <p class="article-head__excerpt">{{ page.excerpt }}</p>
+      {% endif %}
+    </div>
+  </header>
+
+  <main id="content" class="article-main">
+    <article class="markdown-body article-body">
+      {{ content }}
+    </article>
+
+    <nav class="article-nav">
+      <a href="{{ '/' | relative_url }}">↩ back to home</a>
+      <a href="{{ '/profile/portfolio_en.html' | relative_url }}">portfolio →</a>
+    </nav>
+  </main>
+
+  {% include footer.html %}
+</body>
+</html>
