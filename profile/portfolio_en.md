@@ -201,6 +201,30 @@ A tool that generates a tree of Markdown wiki pages from a GitHub repository, mo
 
 - [GitHub repository](https://github.com/ryogrid/deepwiki-with-muse)
 
+#### [tpch-like-q6-direct: computing TPC-H Q6 directly in C with OpenMP, BLAS and AVX-512](https://github.com/ryogrid/tpch-like-q6-direct) 2026-Present
+Benchmark programs in C that compute the result of TPC-H query 6 directly, without a database, to explore columnar and vectorized execution.  
+　There are three versions: a single OpenMP loop, one that filters rows and then uses the BLAS dot product (DDOT), and a tuned one with a filter written in AVX-512. In the measurements in the repository (scale factor 10, 4 threads), the tuned version cut the median time from 48.6 ms for the DDOT version to 10.6 ms.  
+　The repository also contains a data generator that follows the random number method of the official dbgen tool, measurements of the same query on PostgreSQL, and a report on what did and did not help in the tuning. The documents are in Japanese.
+
+- [GitHub repository](https://github.com/ryogrid/tpch-like-q6-direct)
+- [Tuning report (in Japanese)](https://github.com/ryogrid/tpch-like-q6-direct/blob/master/OPTIMIZED_DEDICATED.md)
+- [Measurements on PostgreSQL (in Japanese)](https://github.com/ryogrid/tpch-like-q6-direct/blob/master/PG_Q6.md)
+
+#### [nporkerd: an online multiplayer Texas Hold'em game for the browser](https://github.com/ryogrid/nporkerd) 2026-Present
+A no-limit Texas Hold'em game with play-money chips for 2 to 9 players. You open a table, share the link and play live with friends.  
+　The backend runs entirely on Convex, which provides the database, server functions, realtime updates, timers and hosting. The frontend is a single-page app written in TypeScript with React. The poker rules, such as hand evaluation and side pots, are a separate engine that does not depend on Convex.  
+　The deck is shuffled on the server, and hidden cards are never sent to other players before the showdown. Accounts need no email or password: the browser creates a key pair, and login is a signed challenge. The interface is available in English and Japanese.
+
+- [Demo](https://merry-butterfly-152.convex.site/)
+- [GitHub repository](https://github.com/ryogrid/nporkerd)
+
+#### [HaskDB: a small relational database (RDBMS) in Haskell, compatible with PostgreSQL's wire protocol](https://github.com/ryogrid/HaskDB) 2026-Present
+A teaching-scale RDBMS written in Haskell that puts readability first and prefers classical algorithms.  
+　It has page-based heap storage, a buffer pool, B+-tree indexes, write-ahead logging with ARIES-style crash recovery, strict two-phase locking with deadlock detection, and a planner with three join algorithms. It implements a subset of PostgreSQL's wire protocol, so psql and pgbench can connect to it.  
+　A TLA+ model of the locking design was also checked for small configurations. It confirmed REPEATABLE READ in the ANSI sense, where phantoms are possible.
+
+- [GitHub repository](https://github.com/ryogrid/HaskDB)
+
 #### [create_pg_super_document: an AI-powered documentation generator for PostgreSQL codebase](https://github.com/ryogrid/create_pg_super_document) 2025-Present
 A project that generates documentation for all symbols in the PostgreSQL codebase, then utilizes these symbol documents to create high-quality documentation for functionalities, components, and other elements using AI agents.  
 　The project provides scripts for generating symbol documentation and includes the generated data in multiple formats (Markdown files, DuckDB database files, JSON files, CSV files, etc.). Symbol definition and reference indices are built from the PostgreSQL source tree using GNU GLOBAL (gtags), and the resulting data is imported and refined into DuckDB. The implementation language is Python.  
