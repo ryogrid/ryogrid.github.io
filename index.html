@@ -25,15 +25,138 @@ title: "Ryo Kanbayashi"
         <span class="hero__email">ryo.contact(at)gmail.com</span>
       </div>
     </div>
-    <div class="hero__seal">
-      <img src="{{ '/assets/ryo-grid-seal.svg' | relative_url }}" width="120" height="120" alt="ryo_grid seal">
-      <div class="hero__seal-caption">朱 印 · vermillion mark</div>
+    <div class="hero__portrait">
+      <img class="hero__photo" src="{{ '/assets/ryo-kanbayashi.jpg' | relative_url }}" width="160" height="160" alt="Portrait of Ryo Kanbayashi">
+      <img class="hero__stamp" src="{{ '/assets/ryo-grid-seal.svg' | relative_url }}" width="52" height="52" alt="">
     </div>
+  </div>
+</section>
+
+<section class="about">
+  <div class="about__inner">
+
+    <section class="about__section" id="about">
+      <h2 class="about__heading">About me</h2>
+      <p>
+        I'm a software engineer and researcher, currently at the research
+        institute of a telecom company. Earlier I did high-performance computing
+        research in the K computer group at Fujitsu, and worked at Oly Research
+        Institute.
+      </p>
+      <p>
+        On the database side, I send patches to
+        <a href="#postgresql">PostgreSQL</a>, build tools around it such as
+        <a href="https://github.com/ryogrid/create_pg_super_document">create_pg_super_document</a>,
+        which generates documentation for its codebase, and develop
+        <a href="https://github.com/ryogrid/SamehadaDB">SamehadaDB</a>,
+        a relational database written in Go.
+      </p>
+    </section>
+
+    <section class="about__section" id="postgresql">
+      <h2 class="about__heading">PostgreSQL contributions</h2>
+      <p>
+        My work has been going into PostgreSQL since December 2024. It is part
+        of PostgreSQL 18 and 19, and I am listed in the acknowledgments of both
+        releases
+        (<a href="https://www.postgresql.org/docs/18/release-18.html">18</a>,
+        <a href="https://www.postgresql.org/docs/19/release-19.html">19</a>).
+      </p>
+      <p>
+        Full list of commits:
+        <a href="https://git.postgresql.org/cgit/postgresql.git/log/?qt=grep&amp;q=Ryo+Kanbayashi">git.postgresql.org</a>
+      </p>
+
+      <h3 class="about__group">Connection service files (libpq, psql)</h3>
+      <ul class="records">
+        <li class="record">
+          <div class="record__date">2025-07</div>
+          <div class="record__body">
+            <h4 class="record__title"><a href="https://git.postgresql.org/cgit/postgresql.git/commit/?id=6b1c4d326b064bf0eaedccb08a7fcca5db5d9629">psql: <code>SERVICEFILE</code> variable</a></h4>
+            <p class="record__desc">Shows which service file a connection used, in <code>\echo</code> or in the prompt.</p>
+            <p class="record__meta"><span class="record__role">Author</span> · PostgreSQL 19</p>
+          </div>
+        </li>
+        <li class="record">
+          <div class="record__date">2025-07</div>
+          <div class="record__body">
+            <h4 class="record__title"><a href="https://git.postgresql.org/cgit/postgresql.git/commit/?id=092f3c63efc6a6ce235cfbed45bd05b739de8540">libpq: <code>servicefile</code> connection option</a></h4>
+            <p class="record__desc">Lets a connection string name the service file to read, ahead of <code>PGSERVICEFILE</code> and the default path.</p>
+            <p class="record__meta"><span class="record__role">Co-author</span> · PostgreSQL 19</p>
+          </div>
+        </li>
+        <li class="record">
+          <div class="record__date">2025-07</div>
+          <div class="record__body">
+            <h4 class="record__title"><a href="https://git.postgresql.org/cgit/postgresql.git/commit/?id=df286a5b830ae8cc8aac4bd6c999ea4991f0b092">libpq: test for nested service files</a></h4>
+            <p class="record__desc">Covers a <code>service</code> entry inside a service file, which libpq does not support.</p>
+            <p class="record__meta"><span class="record__role">Author</span> · PostgreSQL 19</p>
+          </div>
+        </li>
+        <li class="record">
+          <div class="record__date">2025-03</div>
+          <div class="record__body">
+            <h4 class="record__title"><a href="https://git.postgresql.org/cgit/postgresql.git/commit/?id=72c2f36d572763201430a35414138c1b9ec3a106">libpq: tests for service files and service names</a></h4>
+            <p class="record__desc">The first regression tests for this part of libpq.</p>
+            <p class="record__meta"><span class="record__role">Co-author</span> · PostgreSQL 18</p>
+          </div>
+        </li>
+      </ul>
+
+      <h3 class="about__group">Embedded SQL in C (ecpg)</h3>
+      <ul class="records">
+        <li class="record">
+          <div class="record__date">2025-03</div>
+          <div class="record__body">
+            <h4 class="record__title"><a href="https://git.postgresql.org/cgit/postgresql.git/commit/?id=28f04984f0c240b76e61f00cd247554fbc850056">ecpg: tests for errors and warnings</a></h4>
+            <p class="record__desc">Checks that the <code>ecpg</code> command reports unsupported or disallowed statements correctly.</p>
+            <p class="record__meta"><span class="record__role">Author</span> · PostgreSQL 18</p>
+          </div>
+        </li>
+        <li class="record">
+          <div class="record__date">2025-01</div>
+          <div class="record__body">
+            <h4 class="record__title"><a href="https://git.postgresql.org/cgit/postgresql.git/commit/?id=94b914f601bd15829df6f83c0246342ca92630b1">ecpg: fix for undetected <code>COPY FROM STDIN</code></a></h4>
+            <p class="record__desc">Restores the warning for this unsupported statement, which an earlier change had broken.</p>
+            <p class="record__meta"><span class="record__role">Author</span> · PostgreSQL 18, back-patched to 13&ndash;17</p>
+          </div>
+        </li>
+      </ul>
+
+      <h3 class="about__group">Other</h3>
+      <ul class="records">
+        <li class="record">
+          <div class="record__date">2024-12</div>
+          <div class="record__body">
+            <h4 class="record__title"><a href="https://git.postgresql.org/cgit/postgresql.git/commit/?id=c72ca3ddec15b73d9f9dc3e21b8db5d958b0dad7">Typo fix in a planner source comment</a></h4>
+            <p class="record__desc">A small correction in <code>restrictinfo.c</code>.</p>
+            <p class="record__meta"><span class="record__role">Credited</span> · PostgreSQL 18</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="about__section" id="talks">
+      <h2 class="about__heading">Talks</h2>
+      <ul class="records">
+        <li class="record">
+          <div class="record__date">2026-03-24</div>
+          <div class="record__body">
+            <h4 class="record__title" lang="ja">PostgreSQLにおける非同期I/Oの現在地とこれから</h4>
+            <p class="record__desc">Asynchronous I/O in PostgreSQL: where it stands and where it is heading (in Japanese)</p>
+            <p class="record__meta"><a href="https://pgunconf.connpass.com/event/384512/" lang="ja">第56回 PostgreSQLアンカンファレンス@オンライン</a></p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
   </div>
 </section>
 
 <section class="landing">
   <div class="landing__inner">
+
+    <h2 class="about__heading">Work and writing</h2>
 
     <div class="landing__quick">
       <a class="landing__card" href="{{ '/profile/portfolio_en.html' | relative_url }}">

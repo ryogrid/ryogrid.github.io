@@ -169,6 +169,18 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 40px 0; }
   letter-spacing: 0.16em; text-transform: uppercase;
 }
 
+/* Portrait in the landing hero, with the seal as a small stamp */
+.hero__portrait { position: relative; width: 160px; }
+.hero__photo {
+  width: 160px; height: 160px; border-radius: 50%;
+  border: 1px solid var(--rule); background: var(--paper-2);
+}
+.hero__stamp {
+  position: absolute; right: -8px; bottom: -4px;
+  width: 52px; height: 52px; transform: rotate(-4deg);
+  filter: drop-shadow(0 3px 6px rgba(138, 33, 24, 0.18));
+}
+
 /* ============================================================
    Portfolio main layout — content + sticky TOC
    ============================================================ */
@@ -368,13 +380,55 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 40px 0; }
 .article-nav a:hover { color: var(--vermillion-600); }
 
 /* ============================================================
+   About me — profile, PostgreSQL contributions, talks (landing page)
+   ============================================================ */
+.about { padding: 72px 32px 0; }
+.about__inner { max-width: 760px; margin: 0 auto; }
+.about__section { margin-bottom: 64px; }
+.about__section p { font-size: 17px; line-height: 1.7; color: var(--ink-1); }
+.about__heading {
+  font-size: 32px; font-weight: 500;
+  margin: 0 0 24px; padding-bottom: 12px;
+  border-bottom: 1px solid var(--ink-0);
+}
+.about__group {
+  font-family: var(--font-sans); font-size: 15px; font-weight: 600;
+  letter-spacing: 0; color: var(--ink-0); margin: 36px 0 0;
+}
+
+.records { list-style: none; margin: 0; padding: 0; }
+.record {
+  display: grid; grid-template-columns: 96px 1fr; gap: 16px;
+  padding: 16px 0; border-bottom: 1px solid var(--rule);
+}
+.record__date {
+  font-family: var(--font-mono); font-size: 13px; line-height: 26px;
+  color: var(--ink-2);
+}
+.record__body { min-width: 0; }
+.record__title {
+  font-size: 19px; line-height: 26px; letter-spacing: -0.01em; margin: 0 0 4px;
+}
+.record__title a {
+  color: var(--ink-0); text-decoration: none;
+  border-bottom: 1px solid var(--ink-4);
+}
+.record__title a:hover { color: var(--vermillion-700); border-bottom-color: var(--vermillion-500); }
+.record__title code { background: transparent; padding: 0; }
+.about__heading + .records .record:first-child { padding-top: 0; }
+.about__section .record__desc { font-size: 15px; line-height: 1.6; margin: 0 0 4px; }
+.about__section .record__meta { font-size: 13px; line-height: 1.6; color: var(--ink-2); margin: 0; }
+.record__role { font-weight: 600; color: var(--ink-0); }
+
+/* ============================================================
    Landing page
    ============================================================ */
-.landing { padding: 80px 32px; }
+.landing { padding: 0 32px 80px; }
 .landing__inner {
   max-width: 760px; margin: 0 auto;
   display: grid; gap: 32px;
 }
+.landing__inner > .about__heading { margin-bottom: 0; }
 .landing__name {
   font-family: var(--font-serif); font-size: 72px; font-weight: 600;
   line-height: 1.05; letter-spacing: -0.03em; margin: 0;
@@ -389,7 +443,6 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 40px 0; }
 }
 .landing__quick {
   display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
-  margin-top: 16px;
 }
 .landing__card {
   padding: 20px 22px; border: 1px solid var(--rule);
@@ -460,12 +513,21 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 40px 0; }
   .toc { display: none; }
   .hero__inner { grid-template-columns: 1fr; }
   .hero__seal { display: none; }
+  .hero__portrait { order: -1; width: 120px; }
+  .hero__photo { width: 120px; height: 120px; }
+  .hero__stamp { width: 40px; height: 40px; }
   .hero__name { font-size: 56px; }
   .site-footer__row { grid-template-columns: 1fr; gap: 24px; }
 }
 @media (max-width: 640px) {
   .hero { padding: 56px 20px 40px; }
   .hero__name { font-size: 44px; }
+  .hero__inner { gap: 32px; }
+  .about { padding: 48px 20px 0; }
+  .about__section { margin-bottom: 48px; }
+  .record { grid-template-columns: 1fr; gap: 2px; }
+  .landing { padding: 0 20px 64px; }
+  .landing__quick { grid-template-columns: 1fr; }
   .portfolio-layout { padding: 40px 20px 0; }
   .article-head { padding: 40px 20px 24px; }
   .article-head__title { font-size: 36px; }
