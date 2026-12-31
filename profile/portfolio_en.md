@@ -139,6 +139,68 @@ back to [Profile](https://ryogrid.net/profile/index_en.html)
 
 ### Developed software (private development and university research activities)
 
+#### [goopg: an experimental PostgreSQL-compatible database server in Go](https://github.com/ryogrid/goopg) 2026-Present
+A database server written in Go that aims to behave like PostgreSQL 18. The implementation is driven entirely by coding agents, as a study of whether agents can build and evolve a complex stateful system while PostgreSQL itself serves as the reference for correctness.  
+　It speaks PostgreSQL's wire protocol and uses PostgreSQL 18 compatible on-disk formats for heap pages and WAL. Major subsystems include MVCC, B-tree indexes, a cost-based planner, crash recovery, PL/pgSQL, and streaming and logical replication, which also work between goopg and PostgreSQL. Unlike PostgreSQL's multi-process model, it runs as a single process with goroutines.  
+　Compatibility is tracked by porting PostgreSQL's own test suites and running them against goopg. It is a research project for x86-64 Linux, many features are still partial, and it is not intended for production use.
+
+- [GitHub repository](https://github.com/ryogrid/goopg)
+
+#### [tetetennis: a 3D tennis game that runs in the browser](https://github.com/ryogrid/tetetennis) 2026-Present
+A one-set singles tennis game against the CPU or, where online play is enabled, another person. The flight of the ball is simulated with drag and the Magnus effect, so flat, topspin, slice, drop and lob shots fly and bounce differently.  
+　The game logic (physics, scoring and CPU player) is written in MoonBit and compiled to JavaScript, and the rendering and sound layer uses JavaScript with Three.js. The court, players and spectators are generated in code, without model files.  
+　It can be played with a keyboard, a gamepad or touch controls, and can be installed as a PWA that also works offline. Online matches connect two browsers directly with WebRTC.
+
+- [Demo](https://ryogrid.github.io/tetetennis/)
+- [GitHub repository](https://github.com/ryogrid/tetetennis)
+
+#### [JomoDB_Zeta: an embedded transactional key-value store in C++23, with formal proofs in Lean 4](https://github.com/ryogrid/JomoDB_Zeta) 2026-Present
+An embedded on-disk key-value store built on a concurrent B-link tree, for x86-64 Linux and AArch64 macOS. Reads use MVCC snapshots, writes use strict two-phase locking with deadlock detection, and ARIES-style write-ahead logging with fuzzy checkpoints provides crash recovery. A streaming API handles values too large to hold in memory.  
+　The repository also contains a port of the implementation to Lean 4, and Lean proofs about a model of the design. They cover isolation (write skew and read skew are the only ways a committed execution can fail to be serializable) and recovery (what is recovered matches what was committed in the valid part of the log).
+
+- [GitHub repository](https://github.com/ryogrid/JomoDB_Zeta)
+
+#### [simplepg: a port of the PostgreSQL core from C to Zig](https://github.com/ryogrid/simplepg) 2026-Present
+A reimplementation in Zig of a subset of the PostgreSQL 19.0 server core, including the postmaster, planner, executor and storage manager. It runs as a multithreaded single process on x86-64 Linux.  
+　For the features it supports, the wire protocol, WAL format and page format are compatible with PostgreSQL, and the standard psql and pgbench can be used with it. It covers basic queries and DDL, B-tree indexes, READ COMMITTED isolation and crash recovery. Replication, backup and asynchronous I/O are out of scope.  
+　simplepg is a derivative work of PostgreSQL and is released under the PostgreSQL License.
+
+- [GitHub repository](https://github.com/ryogrid/simplepg)
+
+#### [JomoDB_rattle: a port of the JomoDB key-value store to rattle, with machine-checked contracts](https://github.com/ryogrid/JomoDB_rattle) 2026-Present
+A port of [JomoDB](https://github.com/ryogrid/JomoDB), my embedded key-value store in C++23, to the rattle programming language. It keeps the B-link tree, the No-Wait two-phase locking and the write-ahead log of the original, and database files are interchangeable between the two implementations.  
+　The code carries contracts on its public API and internal components, and the verified build succeeds only when all of them are proved (with proofs in AnTT). They cover, for example, the absence of overflows and out-of-bounds access, the lock grant rule, and which system calls the program can make. The repository also states what is not proved, such as the bytes that reach the disk and physical durability.
+
+- [GitHub repository](https://github.com/ryogrid/JomoDB_rattle)
+
+#### [SimpleDB_Blood: a port of the teaching RDBMS SimpleDB from Java to Blood](https://github.com/ryogrid/SimpleDB_Blood) 2026-Present
+A port of [SimpleDB](http://www.cs.bc.edu/~sciore/simpledb/) 3.4, the teaching RDBMS by Edward Sciore from "Database Design and Implementation", from Java to the Blood programming language.  
+　It covers the whole engine: buffer pool, transactions with locking and recovery, catalog, SQL parser, planners, hash and B-tree indexes, and the embedded and network client interfaces with a server. Database files are compatible with the Java version in both directions.  
+　In addition to unit tests, it has model checking of transactions and recovery, and tests that stop the engine at every write to a simulated disk and restart it.
+
+- [GitHub repository](https://github.com/ryogrid/SimpleDB_Blood)
+
+#### [dyigo: a Go compiler written in Rust with an LLVM backend](https://github.com/ryogrid/dyigo) 2026-Present
+A compiler for Go 1.27 that generates code through LLVM 18. It aims to produce faster programs than the official compiler (gc), in exchange for longer compile times. The only target is x86-64 Linux.  
+　The project is derived from the official Go distribution. The type checker and the goroutine scheduler are ported to Rust, the memory allocator and garbage collector are Go's own code, and the standard library is compiled from the official sources with small adaptations.  
+　It also supports cgo, Go modules and profile-guided optimization. It is checked against the official Go tests, and the repository contains benchmark comparisons with gc. It is not affiliated with Google or the Go project.
+
+- [GitHub repository](https://github.com/ryogrid/dyigo)
+
+#### [gooos: an experimental x86_64 operating system in Go (TinyGo) and assembly](https://github.com/ryogrid/gooos) 2026
+An operating system that explores how far Go can go as a kernel language, with assembly used only where the CPU requires it.  
+　The kernel has its own preemptive thread scheduler, virtual memory, an in-memory file system, an ELF loader and system calls, and it runs user processes in Ring 3 on multiple CPUs. It also has a TCP/IP stack on top of a driver for the Intel e1000 network card.  
+　User programs are written in Go as well. They include a shell with pipes, redirection and background jobs, a vi-like text editor, a small C interpreter, a DHCP client and wget. It is run in QEMU.
+
+- [GitHub repository](https://github.com/ryogrid/gooos)
+
+#### [deepwiki-with-muse: a self-hosted DeepWiki-like documentation generator driven by Muse](https://github.com/ryogrid/deepwiki-with-muse) 2026-Present
+A tool that generates a tree of Markdown wiki pages from a GitHub repository, modeled on [DeepWiki](https://deepwiki.com). The pages include architecture overviews, explanations of each module and Mermaid diagrams, and they can be read directly on GitHub.  
+　A driver written in Python scans the repository and controls the process, and the writing itself is done by subagents of the AI agent Muse. The two are connected by a simple protocol: the driver writes out task files and stops, Muse carries them out, and the driver checks the results and continues.  
+　After the target repository changes, only the affected pages are updated. Links, page structure and the syntax of the Mermaid diagrams can be checked automatically. Wikis can be generated in English or Japanese.
+
+- [GitHub repository](https://github.com/ryogrid/deepwiki-with-muse)
+
 #### [create_pg_super_document: an AI-powered documentation generator for PostgreSQL codebase](https://github.com/ryogrid/create_pg_super_document) 2025-Present
 A project that generates documentation for all symbols in the PostgreSQL codebase, then utilizes these symbol documents to create high-quality documentation for functionalities, components, and other elements using AI agents.  
 　The project provides scripts for generating symbol documentation and includes the generated data in multiple formats (Markdown files, DuckDB database files, JSON files, CSV files, etc.). Symbol definition and reference indices are built from the PostgreSQL source tree using GNU GLOBAL (gtags), and the resulting data is imported and refined into DuckDB. The implementation language is Python.  
